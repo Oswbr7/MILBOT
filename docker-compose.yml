@@ -1,0 +1,18 @@
+services:
+  discord-bot:
+    build: .
+
+    container_name: gaming-news-bot
+
+    restart: "no"
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
